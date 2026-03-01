@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Universidad BASE Evolution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #1A1A1A;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-evolution {
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+            color: #1A1A1A;
+        }
+
+        .input-evolution:focus {
+            border-color: #F5A800;
+            background: #FFFFFF;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(245, 168, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: #F5A800;
+            color: #1A1A1A;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 168, 0, 0.3);
+        }
+
+        .evolution-bg {
+            background: radial-gradient(circle at top right, rgba(245, 168, 0, 0.15), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(245, 168, 0, 0.1), transparent 40%),
+                        #0F0F0F;
+        }
+
+        .interest-chip {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #E2E8F0;
+        }
+        .interest-chip.active {
+            background: #F5A800;
+            color: #1A1A1A;
+            border-color: #F5A800;
+            transform: scale(1.05);
+        }
+
+        .animate-float {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        .form-scroll {
+            max-height: 70vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        .form-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .form-scroll::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+
+        /* Barra de progreso de carga optimizada */
+        .loader-progress {
+            width: 240px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .loader-bar {
+            width: 0%;
+            height: 100%;
+            background: #F5A800;
+            /* La transición se aplica vía JS para asegurar el reset */
+        }
+    </style>
+</head>
+<body class="evolution-bg min-h-screen flex items-center justify-center p-4">
+
+    <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-[#F5A800] rounded-full mix-blend-screen filter blur-[120px] opacity-10 animate-float pointer-events-none"></div>
+    
+    <div class="w-full max-w-[1100px] grid grid-cols-1 lg:grid-cols-2 glass-card rounded-[3rem] overflow-hidden relative z-10">
+        <!-- Lado Izquierdo Decorativo -->
+        <div class="hidden lg:flex flex-col justify-between p-16 bg-gradient-to-br from-[#1A1A1A] to-[#000] relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-12">
+                    <div class="w-2.5 h-10 bg-[#F5A800]"></div>
+                    <h1 class="text-3xl font-black italic tracking-tighter uppercase text-white">
+                        BANCO<span class="text-[#F5A800]">BASE</span>
+                    </h1>
+                </div>
+                <h2 class="text-5xl font-extrabold italic leading-tight tracking-tighter mb-6 text-white uppercase">
+                    Define tu<br><span class="text-[#F5A800]">Futuro.</span>
+                </h2>
+                <p class="text-gray-400 font-medium italic text-lg max-w-xs leading-relaxed">
+                    Personaliza tu trayectoria y descubre hasta dónde puedes llegar en el mundo financiero.
+                </p>
+            </div>
+            <div class="relative z-10">
+                <div class="flex items-center gap-4 py-4 px-6 bg-white/5 rounded-2xl border border-white/10 w-fit">
+                    <div class="w-10 h-10 rounded-xl bg-[#F5A800]/20 flex items-center justify-center text-[#F5A800]">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm text-white italic">Rutas de Carrera</p>
+                        <p class="text-[10px] text-gray-400 font-black uppercase tracking-widest">IA-Powered Path</p>
+                    </div>
+                </div>
+            </div>
+            <i data-lucide="zap" class="absolute -right-16 -bottom-16 w-80 h-80 text-[#F5A800] opacity-5 -rotate-12 pointer-events-none"></i>
+        </div>
+
+        <!-- Lado Derecho Formularios -->
+        <div class="p-8 md:p-12 bg-white flex flex-col justify-center">
+            <!-- VISTA DE LOGIN -->
+            <div id="login-view">
+                <div class="mb-10 text-center lg:text-left">
+                    <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-2 text-[#1A1A1A]">Iniciar Sesión</h3>
+                    <p class="text-gray-500 text-sm font-semibold italic">Acceso al portal de Universidad BASE.</p>
+                </div>
+                <form onsubmit="handleAuth(event, 'login')" class="space-y-5">
+                    <div class="space-y-1.5">
+                        <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-1">ID Colaborador</label>
+                        <input type="text" placeholder="BASE-12345" class="w-full p-4 rounded-2xl input-evolution text-sm font-bold" required>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-1">Contraseña</label>
+                        <input type="password" placeholder="••••••••" class="w-full p-4 rounded-2xl input-evolution text-sm font-bold" required>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-2xl btn-primary font-black uppercase text-xs tracking-[0.2em] shadow-xl shadow-orange-500/10">
+                        Entrar a la Evolución
+                    </button>
+                </form>
+                <div class="mt-10 pt-8 border-t border-gray-100 text-center">
+                    <p class="text-sm text-gray-500 font-medium italic">
+                        ¿Primera vez aquí? 
+                        <button onclick="toggleView()" class="text-[#F5A800] font-black italic hover:underline ml-1">Comienza tu registro</button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- VISTA DE REGISTRO -->
+            <div id="register-view" class="hidden animate-in fade-in slide-in-from-right-4 duration-500">
+                <div class="mb-6">
+                    <h3 class="text-4xl font-black italic uppercase tracking-tighter mb-1 text-[#1A1A1A]">Crea tu ADN</h3>
+                    <p class="text-gray-500 text-sm font-semibold italic">Personalicemos tu experiencia.</p>
+                </div>
+                <form onsubmit="handleAuth(event, 'register')" class="space-y-6 form-scroll">
+                    <div class="space-y-4">
+                        <p class="text-[10px] font-black text-[#F5A800] uppercase tracking-[0.2em]">1. Datos de Identidad</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <input type="text" placeholder="Nombre" class="w-full p-3.5 rounded-xl input-evolution text-sm font-bold" required>
+                            <input type="text" placeholder="Apellido" class="w-full p-3.5 rounded-xl input-evolution text-sm font-bold" required>
+                        </div>
+                        <input type="text" placeholder="ID de Empleado (BASE-XXXXX)" class="w-full p-3.5 rounded-xl input-evolution text-sm font-bold" required>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-[10px] font-black text-[#F5A800] uppercase tracking-[0.2em]">2. Tu Ambición Profesional</p>
+                        <div class="relative">
+                            <i data-lucide="target" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300"></i>
+                            <select class="w-full pl-12 pr-4 py-3.5 rounded-xl input-evolution text-sm font-bold appearance-none bg-[#F1F5F9] cursor-pointer">
+                                <option value="" disabled selected>¿Cuál es tu meta principal?</option>
+                                <option>Liderar equipos de alto rendimiento</option>
+                                <option>Convertirme en especialista técnico FX</option>
+                                <option>Innovar en procesos tecnológicos</option>
+                                <option>Gestionar relaciones patrimoniales</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"></i>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-[10px] font-black text-[#F5A800] uppercase tracking-[0.2em]">3. Intereses de Aprendizaje</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span onclick="toggleInterest(this)" class="interest-chip px-4 py-2 bg-slate-50 rounded-full text-[11px] font-bold text-gray-500 italic">Inteligencia Artificial</span>
+                            <span onclick="toggleInterest(this)" class="interest-chip px-4 py-2 bg-slate-50 rounded-full text-[11px] font-bold text-gray-500 italic">Trading FX</span>
+                            <span onclick="toggleInterest(this)" class="interest-chip px-4 py-2 bg-slate-50 rounded-full text-[11px] font-bold text-gray-500 italic">Soft Skills</span>
+                            <span onclick="toggleInterest(this)" class="interest-chip px-4 py-2 bg-slate-50 rounded-full text-[11px] font-bold text-gray-500 italic">Derivados</span>
+                            <span onclick="toggleInterest(this)" class="interest-chip px-4 py-2 bg-slate-50 rounded-full text-[11px] font-bold text-gray-500 italic">Liderazgo</span>
+                            <span onclick="toggleInterest(this)" class="interest-chip px-4 py-2 bg-slate-50 rounded-full text-[11px] font-bold text-gray-500 italic">Data Analytics</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-2xl btn-primary font-black uppercase text-xs tracking-[0.2em] shadow-xl shadow-orange-500/10 sticky bottom-0">
+                        Finalizar mi Registro
+                    </button>
+                </form>
+                <div class="mt-6 text-center">
+                    <button onclick="toggleView()" class="text-xs text-gray-400 font-bold italic hover:text-[#F5A800] transition-colors flex items-center justify-center mx-auto gap-1">
+                        <i data-lucide="arrow-left" class="w-3 h-3"></i> Prefiero iniciar sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Carga (Loader) -->
+    <div id="loader" class="fixed inset-0 bg-[#1A1A1A] z-[100] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
+        <!-- Círculo animado -->
+        <div class="w-16 h-16 border-4 border-[#F5A800]/10 border-t-[#F5A800] rounded-full animate-spin"></div>
+        
+        <!-- Barra de progreso -->
+        <div class="loader-progress">
+            <div id="loader-bar" class="loader-bar"></div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <p id="loader-text" class="text-[#F5A800] font-black italic uppercase tracking-[0.5em] text-[11px] animate-pulse">Sincronizando talento</p>
+            <p class="text-gray-500 text-[9px] mt-2 font-black uppercase tracking-widest opacity-60">Optimizando trayectoria profesional</p>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleView() {
+            const login = document.getElementById('login-view');
+            const register = document.getElementById('register-view');
+            login.classList.toggle('hidden');
+            register.classList.toggle('hidden');
+            lucide.createIcons();
+        }
+
+        function toggleInterest(element) {
+            element.classList.toggle('active');
+            element.classList.toggle('bg-slate-50');
+            element.classList.toggle('text-gray-500');
+        }
+
+        function handleAuth(e, mode) {
+            e.preventDefault();
+            const loader = document.getElementById('loader');
+            const loaderBar = document.getElementById('loader-bar');
+            const loaderText = document.getElementById('loader-text');
+            
+            // 1. Resetear estado de la barra
+            loaderBar.style.transition = 'none';
+            loaderBar.style.width = '0%';
+            
+            // 2. Mostrar Loader
+            loaderText.innerText = mode === 'register' ? "Diseñando tu ADN BASE..." : "Verificando Credenciales...";
+            loader.classList.remove('opacity-0', 'pointer-events-none');
+            loader.classList.add('opacity-100');
+
+            // 3. Forzar el inicio de la animación después de un pequeño frame
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    loaderBar.style.transition = 'width 5000ms linear';
+                    loaderBar.style.width = '100%';
+                });
+            });
+
+            // 4. Temporizador de 5 segundos exactos
+            setTimeout(() => {
+                // Ocultar loader suavemente
+                loader.classList.add('opacity-0', 'pointer-events-none');
+                
+                // Esperar a que termine la transición de salida (500ms) antes del alert
+                setTimeout(() => {
+                    const msg = mode === 'register' ? '¡Perfil creado con éxito!' : '¡Acceso verificado!';
+                    alert(`${msg}\nBienvenido a la evolución de Universidad BASE.`);
+                }, 600);
+
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
